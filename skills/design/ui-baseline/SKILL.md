@@ -12,21 +12,23 @@ description: "Theme-agnostic web UI baseline covering layout hierarchy, typograp
 
 ## Layout and Information
 
-- **No nested containers**: Avoid boxes inside boxes, nested cards, redundant bordered wrappers, and decorative dividers.
-- **Minimal UI copy**: Omit decorative or marketing taglines, redundant subtitles, cluttered secondary badges/labels, and explanatory prose narrating the interface. Keep only functional microcopy that prevents user error or communicates state (e.g., form validation errors, empty-state prompts, destructive action confirmations).
-- **Hierarchy through structure**: Distinguish content hierarchy using typographic alignment, spacing, and type scale rather than borders or explanatory text.
+- **No nested containers or decorative chrome**: Avoid boxes inside boxes, nested cards, redundant bordered wrappers, colored accent borders/hairlines, decorative dividers, and decorative dots (reserve dots strictly for real live states such as online, running, or alert).
+- **Minimal UI copy**: Omit decorative or marketing taglines, redundant subtitles, stacked eyebrows/captions/metadata rows, cluttered secondary badges/labels, and explanatory prose narrating the interface. Keep only functional microcopy that prevents user error or communicates state (e.g., form validation errors, empty-state prompts, destructive action confirmations).
+- **Hierarchy through structure**: Distinguish content hierarchy using typographic alignment, spacing, type scale, and subtle surface shifts rather than framing every block with hairline borders or explanatory text.
+- **Single primary action**: Reserve the highest visual emphasis (such as primary button styling or accent fill) for the single most important action in each view or group; keep competing actions visually secondary.
 
 ## Typography and Contrast
 
-- **Weight and contrast**: Give headings heavier weight and higher contrast against the background; give body and secondary text lighter weight and lower contrast (applies to both light and dark themes).
+- **Weight and contrast**: Give headings heavier weight and higher contrast against the background; give body and secondary text lighter weight and lower contrast while keeping all text comfortably legible against its surface (at least WCAG AA contrast, applies to both light and dark themes).
 - **Size and weight**: Default section and component headings to `18px` bold (weight `600` or `700`), scaling page-level main headings up as hierarchy requires. Use `16px` or `14px` (weight `400` or `500`) for body text; secondary metadata may step down as needed, never below `12px`.
-- **Numerals and icon-text alignment**: Use tabular numerals (`font-variant-numeric: tabular-nums`) for dynamic or column-aligned numbers such as tables, metrics, prices, and timers. Vertically center icons with single-line text to avoid baseline misalignment.
+- **Numerals and alignment**: Use tabular numerals (`font-variant-numeric: tabular-nums`) for dynamic or column-aligned numbers such as tables, metrics, prices, and timers. Align mixed-size numbers with their units or currency symbols on the text baseline rather than vertical center, and vertically center icons with single-line text.
+- **Restrained heading emphasis**: Avoid inserting decorative italicized foreign words or formulaic serif-italic emphasis inside headings; keep mixed-language terms strictly to real product or domain names.
 
 ## Whitespace, Grid, and Radius
 
 - **Generous whitespace**: Set component padding and section margins to roughly `1.5×` typical page density, snapped to the `4px` grid; prefer open space over crowding. Keep proximity clear (tighter spacing within related elements, wider spacing between distinct groups), and scale proportionally tighter in high-density views such as data tables and toolbars.
 - **4px spacing grid**: Every spacing value (`margin`, `padding`, `gap`) must be an integer multiple of `4px`, with no exceptions.
-- **Corner radius**: Unless the active theme explicitly calls for sharp corners, default to radii between `8px` and `40px` scaled by component size and hierarchy (smaller radii for compact buttons and inputs; larger radii for cards, panels, and dialogs). Keep nested controls or media inside cards and dialogs concentric (`outer radius ≈ inner radius + padding`).
+- **Corner radius**: Unless the active theme explicitly calls for sharp corners, pick radii from multiples of `4px` within `4px`–`40px`, reserving `2px` for tiny compact elements (such as checkboxes, micro-badges, or inline code). Commit to roughly 3 consistent radius tiers per interface scaled by component size and hierarchy, avoiding ad-hoc values or oversized radii on ordinary surfaces. Keep nested elements close to the outer edge concentric (`outer radius ≈ inner radius + padding`); when padding is generous, pick the inner radius independently from the scale.
 
 ## Interaction and Desktop Menus
 
