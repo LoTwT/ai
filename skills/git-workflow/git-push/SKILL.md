@@ -15,7 +15,7 @@ For "update the PR", use the requested changes and current PR state to resolve w
 
 Read [transport-and-targets.md](references/transport-and-targets.md). Resolve the exact host/repository, effective push destination, full destination refs, source OIDs, and transport actor. Authentication evidence must come from the same transport context that will write; API login and author/committer are not substitutes.
 
-Read applicable instructions and target protection. Do not persistently switch accounts or change remote URLs to make a push work. If topology, actor, or required access cannot be verified, stop the write and report what is missing. Run independent reads that share one verified context together in a single execution and check each result separately; keep writes, and reads that depend on an earlier result, in order.
+Read applicable instructions and target protection. Do not persistently switch accounts or change remote URLs to make a push work. If topology, actor, or required access cannot be verified, stop the write and report what is missing. Batch independent reads within the same verified context when practical. Check each result separately and preserve the order of writes and dependent reads.
 
 ## Authorization
 

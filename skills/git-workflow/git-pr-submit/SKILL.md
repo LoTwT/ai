@@ -13,7 +13,7 @@ This skill can work without a local checkout when remote evidence is sufficient.
 
 ## Identity and Preconditions
 
-Read [github-pr-operations.md](references/github-pr-operations.md). Resolve host, base repository/branch, head repository/branch/OID, existing PR identity, and API actor in the exact process or connector context used for mutation. Check applicable account roles, permissions, repository instructions, and fork relationship. Run independent reads that share one verified context together in a single execution and check each result separately; keep writes, and reads that depend on an earlier result, in order.
+Read [github-pr-operations.md](references/github-pr-operations.md). Resolve host, base repository/branch, head repository/branch/OID, existing PR identity, and API actor in the exact process or connector context used for mutation. Check applicable account roles, permissions, repository instructions, and fork relationship. Batch independent reads within the same verified context when practical. Check each result separately and preserve the order of writes and dependent reads.
 
 The head must already exist remotely with the expected commits. If publication is needed, the calling agent can run `git-push` when authorized, then reread the result. Do not use PR creation to implicitly push, create a fork, or select another head.
 

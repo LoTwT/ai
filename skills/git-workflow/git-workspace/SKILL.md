@@ -9,7 +9,7 @@ description: "Inspect a Git workspace, prepare branches or worktrees, synchroniz
 
 Prepare an existing repository. Choose **inspect**, **prepare**, **synchronize**, or **recover** independently from the request. Inspection never silently becomes synchronization. Identify the repository/worktree before repository operations; do not implicitly clone or initialize.
 
-Account diagnosis and account-use policy configuration belong to `git-accounts`. Ordinary commits and message-only or commit-identity-only requests belong to `git-commit`. Remote branch publication belongs to `git-push`; PR metadata to `git-pr-submit`; content review to `git-review`; PR merging to `git-pr-merge`; task resource deletion to `git-cleanup`. Local merge, rebase, explicitly requested cherry-pick/revert, and their continuation remain here even when they create commits.
+This skill owns local workspace operations, including merge, rebase, explicitly requested cherry-pick/revert, and their continuation even when they create commits. Account diagnosis and policy, ordinary commits, remote publication, PR operations, content review, and cleanup are outside this skill. Use the corresponding Git skills when available.
 
 Skills can run independently. The calling agent composes capabilities when the user's goal needs them; sibling names are not mandatory file dependencies. Do not make a workspace invocation a prerequisite for remote-only work.
 
@@ -17,7 +17,7 @@ Skills can run independently. The calling agent composes capabilities when the u
 
 Read applicable instructions, HEAD/branch, staged/unstaged/untracked changes, relevant ignored data, occupied worktrees, and operations in progress. Read relevant remotes, tracking relationships, and base refs only as needed. Dirty worktrees and detached HEAD do not prevent diagnosis.
 
-Start with local state and query remote evidence when the request depends on it. Run independent reads together in a single execution and check each result separately. Fetch changes local refs and belongs to synchronization. Label stale tracking refs and unknown remote state.
+Start with local state and query remote evidence when the request depends on it. Batch independent reads when practical and check each result separately. Fetch changes local refs and belongs to synchronization. Label stale tracking refs and unknown remote state.
 
 ## Identity
 

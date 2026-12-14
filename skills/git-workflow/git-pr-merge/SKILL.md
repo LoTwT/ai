@@ -13,7 +13,7 @@ Integrating a newer base into head is `git-workspace` then `git-push`, followed 
 
 ## Identity and Evidence
 
-Read [merge-gates.md](references/merge-gates.md). Resolve host/repository, PR, head/base OIDs, actual API actor, permissions, and applicable merge policy. Read authoritative required checks/CI, review coverage, unresolved conversations, draft state, mergeability, branch protection/rulesets, and queue requirements. Run independent reads that share one verified context together in a single execution and check each result separately; keep writes, and reads that depend on an earlier result, in order.
+Read [merge-gates.md](references/merge-gates.md). Resolve host/repository, PR, head/base OIDs, actual API actor, permissions, and applicable merge policy. Read authoritative required checks/CI, review coverage, unresolved conversations, draft state, mergeability, branch protection/rulesets, and queue requirements. Batch independent reads within the same verified context when practical. Check each result separately and preserve the order of writes and dependent reads.
 
 For a native or conventional stack, also read [stack-merge.md](references/stack-merge.md). Determine the actual PR set the platform will merge; a request naming one PR does not automatically authorize its unmentioned predecessors.
 
