@@ -15,7 +15,7 @@ This skill owns local and remote task-branch deletion, worktree removal, and sta
 
 Read [local-resources.md](references/local-resources.md) for local cleanup. Resolve the repository, exact branch refs/OIDs, unpushed commits, worktree occupancy/locks, and known active tasks. Inspect staged/unstaged/untracked and relevant ignored data when the operation switches a checkout or changes/removes a worktree directory, or when applicable policy requires it.
 
-Check integration against the intended retained base, not merely any configured upstream. Squash integration may need PR/patch evidence because ancestry differs. Query complete relevant open PR dependencies when remote branches or stacks are involved. Run independent reads that share one verified context together in a single execution and check each result separately; keep writes, and reads that depend on an earlier result, in order.
+Check integration against the intended retained base, not merely any configured upstream. Squash integration may need PR/patch evidence because ancestry differs. Query complete relevant open PR dependencies when remote branches or stacks are involved. Batch independent reads within the same verified context when practical. Check each result separately and preserve the order of writes and dependent reads.
 
 Classify each candidate as **retain**, **eligible and authorized**, or **needs a decision**, with the reason. Missing data or dependency evidence means retain until resolved.
 

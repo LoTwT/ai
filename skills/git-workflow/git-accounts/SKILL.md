@@ -25,7 +25,7 @@ For each role in that context (commit author, commit committer, Git transport ac
 
 An effective Git default that differs from policy is not an error when execution applies a process-scoped override. Do not infer one role from another, and do not present an unverified login as an actor.
 
-Run independent probes together in a single execution and check each result separately. Give each account its own credential environment; separate environments can still run in the same execution.
+Batch independent probes when practical, using a separate credential environment per account and checking each result separately.
 
 ## Probe Identity
 

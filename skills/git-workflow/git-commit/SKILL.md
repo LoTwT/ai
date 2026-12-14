@@ -21,7 +21,7 @@ Do not assume GitHub login, repository owner, transport actor, and commit identi
 
 ## Prepare the Selection and Message
 
-Read [selection-and-execution.md](references/selection-and-execution.md) for staging, partial selections, and execution. Preserve the existing index boundary; use literal paths or explicit patches for authorized additions. Run independent local reads, such as status, index, configuration, recent history, and message rules, together in a single execution and check each result separately.
+Read [selection-and-execution.md](references/selection-and-execution.md) for staging, partial selections, and execution. Preserve the existing index boundary; use literal paths or explicit patches for authorized additions. Batch independent local reads when practical and check each result separately.
 
 Read [messages.md](references/messages.md) to generate or validate the exact final message. Discover and follow applicable repository message rules; default to Conventional Commits 1.0.0 when none exist, respecting explicit requests and instruction precedence. Describe the actual selected change and report checks truthfully. Message-only mode returns text and validation findings, then stops.
 

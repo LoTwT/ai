@@ -31,7 +31,9 @@ If `docs/` is a real directory and its index is not blocked, list its direct chi
 
 Show the conflicting paths and summarize their differences. Reuse explicit choices that cover those paths. Ask together for the remaining choices. `overwrite` copies the template, `keep` preserves the file, and `merge` prepares a proposal. Apply each decision to the path it covers. The user can cancel the whole operation before any target is written, including by explicitly declining to resolve a conflict.
 
-For a merge, compare missing template rules, project-specific additions, and conflicting rules. Give a short rationale for each proposed choice, flag uncertain rule origins, and read only the documentation needed for proposed index entries. Write the complete proposal to an `mktemp` file outside the project and show its full contents. Continue read-only preparation for other targets while waiting. Apply a merge only after the user approves the exact version shown. Show revisions for approval or follow a later `overwrite`, `keep`, or `cancel` choice.
+For a merge, preserve project-specific rules and identify missing or conflicting template rules. Explain material choices and flag uncertain rule origins. Read only the documentation needed for proposed index entries.
+
+Write the complete proposal to an `mktemp` file outside the project. Show the exact proposed changes from that file as a diff or complete file. Apply only the version approved by the user. Show revisions for approval or follow a later `overwrite`, `keep`, or `cancel` choice. Continue independent read-only preparation while waiting.
 
 ## Apply and verify
 
@@ -45,12 +47,12 @@ Verify the published file against its source with `cmp -s`. A preparation, publi
 
 ## Temporary Files
 
-Remove staging files on every exit path. Remove temporary proposals on success, cancellation, or a changed decision. Retain an approved proposal if its write or verification failed so the user can recover it.
+Remove staging files on every exit path. Remove temporary proposals on success, replacement, cancellation, or a changed decision. Retain an approved proposal if its write or verification failed so the user can recover it.
 
 ## Report the result
 
-Report the project path and the outcome for each target (`created`, `replaced`, `merged`, `kept`, `unchanged`, `blocked`, or `failed`). For a blocked or failed target, give the observed reason, current state, and any retained proposal path. On cancellation, confirm that both targets were preserved.
+Report the project path and each target's outcome. Explain blockers or failures, the resulting state, and the paths of any retained recovery files. On cancellation, confirm that both targets were preserved.
 
 When `docs/index.md` was created, replaced, merged, or already matched the template, report any existing `docs/` entries missing from its navigation. Adding links requires an approved merge proposal.
 
-When `AGENTS.md` was written, mention that Claude Code users can load it by adding `@AGENTS.md` to the project's `CLAUDE.md`, unless an existing `CLAUDE.md` already references it.
+When `AGENTS.md` was written and the project uses Claude Code, mention loading it by adding `@AGENTS.md` to `CLAUDE.md` unless it is already referenced.
