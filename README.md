@@ -8,7 +8,7 @@
 
 ### Design
 
-- [ui-baseline](./skills/design/ui-baseline/SKILL.md): 不绑定具体主题的通用 Web UI 基线规范，覆盖布局层级、排版对比、4px 间距栅格、圆角几何、按意图显隐控件、桌面端多级菜单与真实浏览器渲染验收；可独立使用，也可与 `ui` skill 联动加载。
+- [ui-baseline](./skills/design/ui-baseline/SKILL.md): 不绑定具体主题的通用 Web UI 基线规范，覆盖布局层级、排版对比、空间亲密性、4px 间距栅格、圆角几何、按意图显隐控件、桌面端多级菜单与真实浏览器渲染验收；可独立使用，也可与 `ui` skill 联动加载。
 
 ### Git Workflow
 
