@@ -9,6 +9,7 @@
 ### Design
 
 - [ui-baseline](./skills/design/ui-baseline/SKILL.md): 不绑定具体主题的通用 Web UI 基线规范，覆盖布局层级、排版对比、空间亲密性、4px 间距栅格、圆角几何、按意图显隐控件、桌面端多级菜单与真实浏览器渲染验收；可独立使用，也可与 `ui` skill 联动加载。
+- [ui-typography](./skills/design/ui-typography/SKILL.md): 面向网页与产品界面的屏幕字体排版规范，覆盖层级与亲密性、版面灰度、`12–16px` 按需字号梯度、行宽与行高字距、断行策略、x 字高与视觉大小对齐、中英混排以及网页字体加载与 CLS 优化；按需独立加载，内置可选开源字体参考清单。
 
 ### Git Workflow
 
